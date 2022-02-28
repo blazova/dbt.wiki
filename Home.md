@@ -41,3 +41,97 @@ materialized='view'
 ### 3. Check source freshness
 
 ![image](https://user-images.githubusercontent.com/39126832/149626148-4229c741-5ef8-4a93-bbab-784e39c045b1.png)
+
+### 4. Jinja
+
+A few helpful features of Jinja include dictionaries, lists, if/else statements, for loops, and macros.
+
+Dictionaries are data structures composed of key-value pairs.
+
+```
+{% set person = {
+    ‘name’: ‘me’,
+    ‘number’: 3
+} %}
+
+{{ person.name }}
+
+me
+
+{{ person[‘number’] }}
+
+3
+```
+
+Lists are data structures that are ordered and indexed by integers.
+
+```
+{% set self = [‘me’, ‘myself’] %}
+
+{{ self[0] }}
+
+me
+```
+
+If/else statements are control statements that make it possible to provide instructions for a computer to make decisions based on clear criteria.
+
+```
+{% set temperature = 80% %}
+
+On a day like this, I especially like
+
+{% if temperature >70 %}
+
+a refreshing mango sorbet.
+
+{% else %}
+
+A decadent chocolate ice cream.
+
+{% endif %}
+
+On a day like this, I especially like
+
+a refreshing mango sorbet
+```
+
+For loops make it possible to repeat a code block while passing different values for each iteration through the loop.
+
+```
+{% set flavors = [‘chocolate’, ‘vanilla’, ‘strawberry’] %}
+
+{% for flavor in flavors %}
+
+Today I want {{ flavor }} ice cream!
+
+{% endfor %}
+
+Today I want chocolate ice cream!
+
+Today I want vanilla ice cream!
+
+Today I want strawberry ice cream!
+
+Today I want mango sorbet!
+```
+
+### 4. Macros and Packages
+
+https://hub.getdbt.com/
+
+
+Macros are a way of writing functions in Jinja. This allows us to write a set of statements once and then reference those statements throughout your code base.
+
+```
+{% macro hoyquiero(flavor, dessert = ‘ice cream’) %}
+
+Today I want {{ flavor }} {{ dessert }}!
+
+{% endmacro %}
+
+{{ hoyquiero(flavor = ‘chocolate’) }}
+
+Today I want chocolate ice cream!
+
+{{ hoyquiero(mango, sorbet) }}
+```
