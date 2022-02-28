@@ -44,6 +44,14 @@ materialized='view'
 
 ### 4. Jinja
 
+There are three Jinja delimiters to be aware of in Jinja:
+
+- `{% … %}` for statements. These perform any function programming such as setting a variable or starting a for loop.
+
+- `{{ … }}` expressions. These will print text to the rendered file. In most cases in dbt, this will compile your Jinja to pure SQL.
+
+- `{# … #}` for comments. This allows us to document our code inline. This will not be rendered in the pure SQL that you create when you run dbt compile or dbt run.
+
 A few helpful features of Jinja include dictionaries, lists, if/else statements, for loops, and macros.
 
 Dictionaries are data structures composed of key-value pairs.
